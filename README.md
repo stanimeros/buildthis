@@ -5,8 +5,6 @@ and builders ship solutions and compete on the same problem.
 
 Live at [buildthis.stanimeros.com](https://buildthis.stanimeros.com).
 
-See [plan.md](plan.md) for the product plan.
-
 ## Stack
 
 Astro (static) + React islands · Tailwind + shadcn/ui · Motion · Phosphor icons ·
@@ -29,8 +27,7 @@ npm run dev
 ```
 
 `.env.local` is gitignored. Firebase web config values are not secret (they ship in the client bundle),
-but keeping them out of the repo lets forks use their own project. Access is enforced by
-[`firestore.rules`](firestore.rules).
+but keeping them out of the repo lets forks use their own project.
 
 ### Local, against emulators (no production data)
 
@@ -43,19 +40,8 @@ Google sign-in works in the emulator: the popup lets you create a fake account.
 
 ## Security
 
-`firestore.rules` enforces all access, covered by `tests/rules.test.mjs`. Cloud Functions in `functions/` only send
-email notifications (new builder, solution, votes, feedback, sign-up) and never change data on a user's behalf.
-
-- Votes and "I'm building this" claims are one doc per user (`…/votes/{uid}`, `…/builders/{uid}`),
-  readable only by that user. Everyone else only sees the counters.
-- Counters move by exactly ±1, in the same batch as the vote/claim/solution doc.
-- One solution per user per problem; posting one makes a plain user a builder. No claim needed ("I'm building this" is just a signal).
-- Feedback on solutions (`solutions/{id}/comments`): onboarded users, one a minute; deletable by its author, the builder or an admin.
-- Limits: 10 min between problems, 2 min between solutions, max 5 problems / 3 solutions per UTC day,
-  one create per batch. The user doc that holds these is never deletable from the client.
-- Lists are paged (max 50 per request). Sign-in: Google, or email + password with a verified address. Avatars only from Google.
-- App Check (reCAPTCHA Enterprise) proves requests come from this site. After deploying, turn on
-  enforcement for Firestore in the Firebase console (App Check → APIs).
+Access is enforced by Firestore security rules and App Check. The rules and their tests are kept out of this
+public repo.
 
 ## Seed data
 
@@ -68,7 +54,7 @@ the user docs. The app keeps them in step after that; rerun it only to fix drift
 ## Tests
 
 ```sh
-npm run test:rules    # Firestore security rules (emulator)
+npm run test:rules    # Firestore security rules (emulator; needs the private rules files)
 ```
 
 ## Translations

@@ -43,3 +43,8 @@ pnpm-debug.log*
 # Claude Code local settings
 .claude/settings.local.json
 .astro/
+
+# Kept private: security rules, their tests and the product plan (deploy/test from local copies)
+firestore.rules
+tests/rules.test.mjs
+plan.md
