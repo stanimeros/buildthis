@@ -3,6 +3,8 @@
 People post the problems they want an app for, everyone upvotes the ones they share,
 and builders ship solutions and compete on the same problem.
 
+Live at [buildthis.stanimeros.com](https://buildthis.stanimeros.com).
+
 See [plan.md](plan.md) for the product plan.
 
 ## Stack
@@ -41,7 +43,8 @@ Google sign-in works in the emulator: the popup lets you create a fake account.
 
 ## Security
 
-`firestore.rules` is the whole backend (no Cloud Functions), covered by `tests/rules.test.mjs`:
+`firestore.rules` enforces all access, covered by `tests/rules.test.mjs`. Cloud Functions in `functions/` only send
+email notifications (new builder, solution, votes, feedback, sign-up) and never change data on a user's behalf.
 
 - Votes and "I'm building this" claims are one doc per user (`…/votes/{uid}`, `…/builders/{uid}`),
   readable only by that user. Everyone else only sees the counters.
